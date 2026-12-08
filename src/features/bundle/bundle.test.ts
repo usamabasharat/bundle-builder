@@ -16,7 +16,10 @@ describe("variants", () => {
 
     s = bundleReducer(s, { type: "setQuantity", key: "cam-v4:black", quantity: 1 })
     const lines = reviewGroups(s).flatMap((g) => g.lines.map((l) => [l.key, l.quantity]))
-    expect(lines).toEqual([["cam-v4:white", 2], ["cam-v4:black", 1]])
+    expect(lines).toEqual([
+      ["cam-v4:white", 2],
+      ["cam-v4:black", 1],
+    ])
     expect(selectedCount("cameras", s)).toBe(1) // one distinct product
   })
 })
