@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/archivo/standard.css";
+@import "@fontsource-variable/figtree/wght.css";
 
 /*
  * Palette: hardware-at-night.
@@ -13,7 +13,7 @@
  * porch  : porch-light amber for discount badges
  */
 @theme inline {
-  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
 
   --color-night: #0e1b2c;
@@ -79,7 +79,6 @@
   }
   html {
     @apply font-sans antialiased;
-    font-feature-settings: "ss01";
   }
   body {
     @apply bg-background text-foreground;
@@ -105,10 +104,6 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-@utility font-wide {
-  font-stretch: 118%;
 }
 
 @utility tabular {

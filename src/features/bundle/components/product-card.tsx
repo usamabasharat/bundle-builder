@@ -56,7 +56,7 @@ export function ProductCard({ product }: { product: Product }) {
 
         <div className="flex min-w-0 flex-1 flex-col gap-3">
           <div className="@md:pr-6">
-            <h3 id={titleId} className="text-[1.0625rem] leading-snug font-semibold font-wide">
+            <h3 id={titleId} className="text-[1.0625rem] leading-snug font-semibold tracking-tight">
               {product.name}
             </h3>
             {isAutoIncluded(product) && (

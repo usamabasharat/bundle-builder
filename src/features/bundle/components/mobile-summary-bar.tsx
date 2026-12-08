@@ -37,7 +37,7 @@ export function MobileSummaryBar({ panelId, onReview }: MobileSummaryBarProps) {
       <div className="mx-auto flex max-w-2xl items-center justify-between gap-4">
         <div className="leading-tight">
           <p className="text-[0.8125rem] text-muted-foreground">Total today</p>
-          <p className="text-lg font-bold font-wide tabular">{formatMoney(t.total)}</p>
+          <p className="text-lg font-bold tracking-tight tabular">{formatMoney(t.total)}</p>
         </div>
         <Button size="lg" className="h-11 px-5 font-semibold" onClick={onReview}>
           Review system

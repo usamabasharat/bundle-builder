@@ -23,7 +23,7 @@ export function CheckoutDialog({ open, onOpenChange, itemCount, total }: Checkou
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle className="text-lg font-wide">Your system is ready</DialogTitle>
+          <DialogTitle className="text-lg tracking-tight">Your system is ready</DialogTitle>
           <DialogDescription>
             {itemCount} {itemCount === 1 ? "item" : "items"}, {formatMoney(total)} today. Payment isn't connected in
             this prototype, so nothing has been charged.

@@ -35,7 +35,11 @@ export function ReviewPanel({ id }: { id?: string }) {
       className="flex scroll-mt-4 flex-col rounded-2xl bg-card ring-1 ring-border lg:max-h-[calc(100dvh-3rem)]"
     >
       <div className="px-5 pt-5 sm:px-6 sm:pt-6">
-        <h2 id="review-title" tabIndex={-1} className="text-2xl leading-tight font-semibold font-wide outline-none">
+        <h2
+          id="review-title"
+          tabIndex={-1}
+          className="text-2xl leading-tight font-semibold tracking-tight outline-none"
+        >
           Your security system
         </h2>
         <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
@@ -98,7 +102,7 @@ export function ReviewPanel({ id }: { id?: string }) {
                 {formatMoney(t.compareAtTotal)}
               </s>
             )}
-            <span className="text-[1.75rem] font-bold font-wide">
+            <span className="text-[1.75rem] font-bold tracking-tight">
               <span className="sr-only">Total </span>
               {formatMoney(t.total)}
             </span>

@@ -83,7 +83,7 @@ export function BundleBuilder({ onReview }: { onReview: () => void }) {
                 </span>
                 <span className="flex items-center gap-2.5">
                   <StepIcon name={step.icon} className="size-6 shrink-0 text-muted-foreground" />
-                  <span className="text-lg leading-tight font-semibold text-balance font-wide sm:text-2xl">
+                  <span className="text-lg leading-tight font-semibold tracking-tight text-balance sm:text-2xl">
                     {step.title}
                   </span>
                 </span>
