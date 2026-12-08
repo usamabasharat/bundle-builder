@@ -17,49 +17,31 @@
       "title": "Choose your cameras",
       "icon": "camera",
       "reviewLabel": "Cameras",
-      "productIds": [
-        "cam-v4",
-        "cam-pan-v3",
-        "cam-floodlight-v2",
-        "duo-cam-doorbell",
-        "battery-cam-pro"
-      ]
+      "productIds": ["cam-v4", "cam-pan-v3", "cam-floodlight-v2", "duo-cam-doorbell", "battery-cam-pro"]
     },
     {
       "id": "plan",
       "title": "Choose your plan",
       "icon": "shield",
       "reviewLabel": "Plan",
-      "productIds": [
-        "cam-unlimited"
-      ]
+      "productIds": ["cam-unlimited"]
     },
     {
       "id": "sensors",
       "title": "Choose your sensors",
       "icon": "sensor",
       "reviewLabel": "Sensors",
-      "productIds": [
-        "sense-motion-sensor",
-        "sense-hub"
-      ]
+      "productIds": ["sense-motion-sensor", "sense-hub"]
     },
     {
       "id": "protection",
       "title": "Add extra protection",
       "icon": "extras",
       "reviewLabel": "Accessories",
-      "productIds": [
-        "microsd-256"
-      ]
+      "productIds": ["microsd-256"]
     }
   ],
-  "reviewOrder": [
-    "cameras",
-    "sensors",
-    "protection",
-    "plan"
-  ],
+  "reviewOrder": ["cameras", "sensors", "protection", "plan"],
   "products": [
     {
       "id": "cam-v4",

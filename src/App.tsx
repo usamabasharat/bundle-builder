@@ -1,5 +1,5 @@
 import { Toaster } from "@/components/ui/sonner"
-import { BundleProvider } from "@/features/bundle/bundle-context"
+import { BundleProvider } from "@/features/bundle/bundle-provider"
 import { BundleBuilder } from "@/features/bundle/components/bundle-builder"
 import { MobileSummaryBar } from "@/features/bundle/components/mobile-summary-bar"
 import { ReviewPanel } from "@/features/bundle/components/review-panel"
