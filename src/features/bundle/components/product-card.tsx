@@ -3,7 +3,7 @@ import { Price } from "@/components/price"
 import { QuantityStepper } from "@/components/quantity-stepper"
 import { cn } from "@/lib/utils"
 import { useBundleDispatch, useSelection } from "../bundle-context"
-import { activeVariantId, lineKey, lineKeysFor, quantityBounds } from "../catalog"
+import { activeVariantId, isAutoIncluded, lineKey, lineKeysFor, stepperBounds } from "../catalog"
 import type { Product } from "../types"
 import { VariantChips } from "./variant-chips"
 
@@ -15,7 +15,7 @@ export function ProductCard({ product }: { product: Product }) {
   const variant = product.variants?.find((v) => v.id === variantId)
   const key = lineKey(product.id, variantId)
   const quantity = quantities[key] ?? 0
-  const { min, max } = quantityBounds(product)
+  const { min, max } = stepperBounds(product, quantity)
   // Selected = this product is in the system in any color, not just the one on screen.
   const inSystem = lineKeysFor(product).some((k) => (quantities[k] ?? 0) > 0)
   const titleId = `${product.id}-title`
@@ -59,8 +59,8 @@ export function ProductCard({ product }: { product: Product }) {
             <h3 id={titleId} className="text-[1.0625rem] leading-snug font-semibold font-wide">
               {product.name}
             </h3>
-            {product.required && (
-              <p className="mt-0.5 text-xs font-medium text-muted-foreground">Required for sensors</p>
+            {isAutoIncluded(product) && (
+              <p className="mt-0.5 text-xs font-medium text-muted-foreground">Added automatically with sensors</p>
             )}
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               {product.description}{" "}

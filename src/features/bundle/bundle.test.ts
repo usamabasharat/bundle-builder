@@ -25,13 +25,20 @@ describe("variants", () => {
 })
 
 describe("quantity bounds", () => {
-  it("clamps at zero, the plan max, and locks required items", () => {
+  it("clamps at zero and at the plan max", () => {
     let s = bundleReducer(empty, { type: "setQuantity", key: "duo-cam-doorbell", quantity: -3 })
     expect(s.quantities["duo-cam-doorbell"]).toBeUndefined()
     s = bundleReducer(s, { type: "setQuantity", key: "cam-unlimited", quantity: 4 })
     expect(s.quantities["cam-unlimited"]).toBe(1)
+  })
+
+  it("adds the hub with the first sensor, locks it, and drops it with the last", () => {
+    let s = bundleReducer(empty, { type: "setQuantity", key: "sense-motion-sensor", quantity: 1 })
+    expect(s.quantities["sense-hub"]).toBe(1)
     s = bundleReducer(s, { type: "setQuantity", key: "sense-hub", quantity: 0 })
     expect(s.quantities["sense-hub"]).toBe(1)
+    s = bundleReducer(s, { type: "setQuantity", key: "sense-motion-sensor", quantity: 0 })
+    expect(s.quantities).toEqual({})
   })
 })
 
@@ -47,16 +54,25 @@ describe("totals", () => {
 })
 
 describe("persistence", () => {
-  it("drops unknown lines, clamps quantities, and restores required items", () => {
+  it("drops unknown lines, clamps quantities, and re-derives the hub", () => {
     const restored = sanitize({
       version: 1,
-      quantities: { "cam-v4:grey": 3, "cam-v4:purple": 2, ghost: 1, "cam-unlimited": 9, "duo-cam-doorbell": "2" },
+      quantities: {
+        "cam-v4:grey": 3,
+        "cam-v4:purple": 2,
+        ghost: 1,
+        "cam-unlimited": 9,
+        "duo-cam-doorbell": "2",
+        "sense-motion-sensor": 1,
+        "sense-hub": 5,
+      },
       activeVariants: { "cam-v4": "grey", "cam-pan-v3": "neon" },
     })
     expect(restored).toEqual({
-      quantities: { "cam-v4:grey": 3, "cam-unlimited": 1, "sense-hub": 1 },
+      quantities: { "cam-v4:grey": 3, "cam-unlimited": 1, "sense-motion-sensor": 1, "sense-hub": 1 },
       activeVariants: { "cam-v4": "grey" },
     })
+    expect(sanitize({ version: 1, quantities: { "sense-hub": 1 }, activeVariants: {} })?.quantities).toEqual({})
     expect(sanitize({ version: 0, quantities: {} })).toBeNull()
     expect(sanitize("nope")).toBeNull()
   })

@@ -22,8 +22,11 @@ export interface Product {
   /** "monthly" prices render with a /mo suffix. */
   billing?: "monthly"
   maxQuantity?: number
-  /** Required items are locked at quantity 1. */
-  required?: boolean
+  /**
+   * Added automatically (quantity 1) while any of these products is in the
+   * system, and removed when none are. Shoppers never set it by hand.
+   */
+  includedWith?: string[]
 }
 
 export interface Step {

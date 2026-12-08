@@ -28,6 +28,33 @@ export function activeVariantId(product: Product, activeVariants: Record<string,
 }
 
 export function quantityBounds(product: Product): { min: number; max: number } {
-  if (product.required) return { min: 1, max: 1 }
   return { min: 0, max: product.maxQuantity ?? 99 }
+}
+
+export function isAutoIncluded(product: Product): boolean {
+  return Boolean(product.includedWith?.length)
+}
+
+/** Stepper limits for a line: auto-included items are locked at their current count. */
+export function stepperBounds(product: Product, quantity: number): { min: number; max: number } {
+  return isAutoIncluded(product) ? { min: quantity, max: quantity } : quantityBounds(product)
+}
+
+function inSystem(productId: string, quantities: Record<string, number>): boolean {
+  const product = productsById.get(productId)
+  return product ? lineKeysFor(product).some((k) => (quantities[k] ?? 0) > 0) : false
+}
+
+/** Add or drop auto-included items (e.g. the sensor hub) to match what's in the system. */
+export function withIncludedItems(quantities: Record<string, number>): Record<string, number> {
+  let next = quantities
+  for (const product of catalog.products) {
+    if (!product.includedWith) continue
+    const needed = product.includedWith.some((id) => inSystem(id, quantities))
+    if (needed === (quantities[product.id] ?? 0) > 0) continue
+    next = { ...next }
+    if (needed) next[product.id] = 1
+    else delete next[product.id]
+  }
+  return next
 }

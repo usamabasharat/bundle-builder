@@ -18,7 +18,7 @@ export default function App() {
     <BundleProvider>
       <div className="min-h-dvh pb-24 lg:pb-0">
         <main className="mx-auto max-w-[1240px] px-4 py-8 sm:px-6 lg:px-8 lg:py-6">
-          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_400px] xl:gap-12">
+          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_400px] xl:grid-cols-[minmax(0,1fr)_420px] xl:gap-12">
             <div>
               <header className="mb-6 max-w-2xl sm:mb-8 lg:pt-6 lg:pl-12">
                 <h1 className="text-3xl leading-[1.1] font-bold text-balance font-wide sm:text-4xl">

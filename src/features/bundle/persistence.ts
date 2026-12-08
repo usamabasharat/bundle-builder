@@ -1,4 +1,12 @@
-import { catalog, lineKeysFor, parseLineKey, productsById, quantityBounds } from "./catalog"
+import {
+  catalog,
+  isAutoIncluded,
+  lineKeysFor,
+  parseLineKey,
+  productsById,
+  quantityBounds,
+  withIncludedItems,
+} from "./catalog"
 import type { Selection } from "./types"
 
 const STORAGE_KEY = "bundle-builder:saved-system"
@@ -24,7 +32,8 @@ export function sanitize(raw: unknown): Selection | null {
   const clean: Selection = { quantities: {}, activeVariants: {} }
   for (const [key, value] of Object.entries(quantities)) {
     const product = productsById.get(parseLineKey(key).productId)
-    if (!product || !validKeys.has(key) || typeof value !== "number" || !Number.isFinite(value)) continue
+    if (!product || isAutoIncluded(product) || !validKeys.has(key)) continue
+    if (typeof value !== "number" || !Number.isFinite(value)) continue
     const { min, max } = quantityBounds(product)
     const quantity = Math.min(max, Math.max(min, Math.trunc(value)))
     if (quantity > 0) clean.quantities[key] = quantity
@@ -35,10 +44,8 @@ export function sanitize(raw: unknown): Selection | null {
       clean.activeVariants[productId] = variantId
     }
   }
-  // Required items are always in the system, even if storage lost them.
-  for (const product of catalog.products) {
-    if (product.required) clean.quantities[product.id] = 1
-  }
+  // Auto-included items are derived, never trusted from storage.
+  clean.quantities = withIncludedItems(clean.quantities)
   return clean
 }
 

@@ -84,6 +84,16 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Browser-drawn surfaces follow the palette too. */
+  ::selection {
+    background-color: var(--color-signal-wash);
+    color: var(--color-night);
+  }
+  :root {
+    accent-color: var(--color-signal);
+    caret-color: var(--color-signal-ink);
+    scrollbar-color: var(--color-input) transparent;
+  }
 }
 
 /* Motion here only ever confirms a user action; with reduced motion, state changes are instant. */

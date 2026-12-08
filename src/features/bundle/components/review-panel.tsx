@@ -6,7 +6,7 @@ import { QuantityStepper } from "@/components/quantity-stepper"
 import { Button } from "@/components/ui/button"
 import { formatMoney } from "@/lib/money"
 import { useBundleDispatch, useSelection } from "../bundle-context"
-import { catalog, quantityBounds } from "../catalog"
+import { catalog, isAutoIncluded, stepperBounds } from "../catalog"
 import { saveSystem } from "../persistence"
 import { reviewGroups, totals, type ReviewLine } from "../pricing"
 import { CheckoutDialog } from "./checkout-dialog"
@@ -104,10 +104,12 @@ export function ReviewPanel({ id }: { id?: string }) {
             </span>
           </p>
         </div>
-        <p className="mt-1.5 text-right text-[0.8125rem] text-muted-foreground">
-          or <span className="font-medium text-foreground tabular">{formatMoney(t.monthly)}/mo</span> for{" "}
-          {catalog.financingMonths} months
-        </p>
+        {t.total > 0 && (
+          <p className="mt-1.5 text-right text-[0.8125rem] text-muted-foreground">
+            or <span className="font-medium text-foreground tabular">{formatMoney(t.monthly)}/mo</span> for{" "}
+            {catalog.financingMonths} months
+          </p>
+        )}
         {t.savings > 0 && (
           <p className="mt-3 rounded-lg bg-signal-wash px-3 py-2 text-sm font-medium text-signal-ink">
             You're saving <span className="tabular">{formatMoney(t.savings)}</span> on this system.
@@ -139,7 +141,7 @@ export function ReviewPanel({ id }: { id?: string }) {
 function ReviewLineItem({ line }: { line: ReviewLine }) {
   const dispatch = useBundleDispatch()
   const { product, variant, quantity } = line
-  const { min, max } = quantityBounds(product)
+  const { min, max } = stepperBounds(product, quantity)
   const label = variant ? `${product.name}, ${variant.label}` : product.name
 
   return (
@@ -154,8 +156,8 @@ function ReviewLineItem({ line }: { line: ReviewLine }) {
       />
       <div className="min-w-0">
         <p className="text-sm leading-snug font-medium">{product.name}</p>
-        {(variant || product.required) && (
-          <p className="text-[0.8125rem] text-muted-foreground">{variant ? variant.label : "Required"}</p>
+        {(variant || isAutoIncluded(product)) && (
+          <p className="text-[0.8125rem] text-muted-foreground">{variant ? variant.label : "Included with sensors"}</p>
         )}
       </div>
       <QuantityStepper
