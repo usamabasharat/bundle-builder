@@ -24,7 +24,7 @@ export function QuantityStepper({
   const button = cn(
     "grid place-items-center rounded-md text-foreground transition-[background-color,scale] duration-150 active:scale-90",
     "hover:bg-fog active:bg-input focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring",
-    "disabled:cursor-not-allowed disabled:text-input disabled:hover:bg-transparent",
+    "disabled:text-input disabled:hover:bg-transparent",
     size === "md" ? "size-9" : "size-8",
   )
   return (

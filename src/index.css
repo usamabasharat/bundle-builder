@@ -83,6 +83,14 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Tailwind v4 resets buttons to the default cursor; restore the pointer everywhere. */
+  :where(button, [role="button"], a[href], label:has(input:not(:disabled)), select, summary) {
+    cursor: pointer;
+  }
+  :where(button, [role="button"], input, select):disabled,
+  :where([aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
   /* Browser-drawn surfaces follow the palette too. */
   ::selection {
     background-color: var(--color-signal-wash);
