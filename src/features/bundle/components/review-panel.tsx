@@ -74,6 +74,7 @@ export function ReviewPanel({ id }: { id?: string }) {
 
         <div className="flex items-center gap-4 pt-5 pb-4">
           <img
+            decoding="async"
             src={catalog.guarantee.image}
             alt="100% satisfaction guarantee seal"
             width={72}
@@ -144,6 +145,7 @@ function ReviewLineItem({ line }: { line: ReviewLine }) {
   return (
     <li className="grid grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 sm:grid-cols-[2.75rem_minmax(0,1fr)_auto_4.75rem]">
       <img
+        decoding="async"
         src={variant?.image ?? product.image}
         alt=""
         width={44}

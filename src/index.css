@@ -5,12 +5,12 @@
 
 /*
  * Palette: hardware-at-night.
- * night  – ink + primary actions
- * slate  – secondary text
- * fog    – rules, quiet surfaces
- * paper  – page
- * signal – "armed" state: selected items, savings (signal-ink for text, AA on white)
- * porch  – porch-light amber for discount badges
+ * night  : ink + primary actions
+ * slate  : secondary text
+ * fog    : rules, quiet surfaces
+ * paper  : page
+ * signal : "armed" state: selected items, savings (signal-ink for text, AA on white)
+ * porch  : porch-light amber for discount badges
  */
 @theme inline {
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
@@ -83,6 +83,17 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* Motion here only ever confirms a user action; with reduced motion, state changes are instant. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

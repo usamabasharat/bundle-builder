@@ -27,7 +27,7 @@ export function VariantChips({ productId, productName, variants, activeId, quant
           <label
             key={variant.id}
             className={cn(
-              "relative flex h-9 cursor-pointer items-center gap-2 rounded-lg border bg-card pr-3 pl-2 text-sm transition-colors select-none",
+              "relative flex h-9 cursor-pointer items-center gap-2 rounded-lg border bg-card pr-3 pl-2 text-sm transition-[border-color,color,scale] duration-150 select-none active:scale-[0.97]",
               "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring",
               checked
                 ? "border-foreground text-foreground"

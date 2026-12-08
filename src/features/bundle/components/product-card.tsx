@@ -44,6 +44,7 @@ export function ProductCard({ product }: { product: Product }) {
             </span>
           )}
           <img
+            decoding="async"
             src={variant?.image ?? product.image}
             alt=""
             width={112}
